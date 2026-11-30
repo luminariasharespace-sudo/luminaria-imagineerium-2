@@ -10,21 +10,18 @@ import {
   Sparkles, 
   ArrowRight, 
   ChevronDown, 
-  Instagram, 
   Twitter, 
-  Facebook, 
-  Mail,
   Users,
   Compass,
   LockOpen,
-  ChevronLeft,
-  ChevronRight,
   X,
   Plus
 } from 'lucide-react';
 import React, { useState, useEffect, useRef, ReactNode } from 'react';
+import Footer from './components/Footer';
 
 const FUNDRAISING_URL = "https://fundraising.fracturedatlas.org/the-luminaria-imagineerium/general_support";
+const LANTERN_SKY_URL = "/lantern-sky";
 
 // --- Custom Animation Wrapper ---
 
@@ -1076,7 +1073,7 @@ const CollectiveVisionSection = () => {
               fontStyle: 'normal'
             }}
           >
-            BEFORE THE GALLERY OPENS
+            Open now
           </div>
 
           {/* 2. Heading */}
@@ -1097,7 +1094,7 @@ const CollectiveVisionSection = () => {
 
           {/* 3. Body */}
           <div 
-            className="space-y-6 text-[18px] leading-[1.65] mb-8"
+            className="text-[18px] leading-[1.65] mb-8"
             style={{
               fontFamily: '"Plus Jakarta Sans", sans-serif',
               fontWeight: 400,
@@ -1106,78 +1103,14 @@ const CollectiveVisionSection = () => {
             }}
           >
             <p>
-              While we build the gallery, our dreams are gathering on the Lantern Sky. Light a lantern with your dream for a better world, and see what others are dreaming too.
-            </p>
-            <p>
-              Every lantern lit now is a dream waiting for its home.
+              The Lantern Sky is the first part of our gallery. Light a lantern with your dream for a better world, or give one to someone you care about. You can see what others are dreaming too.
             </p>
           </div>
 
-          {/* 4. Second line */}
-          <p 
-            className="text-[18px] leading-[1.65] max-w-[560px] mx-auto mt-10 mb-10"
-            style={{
-              fontFamily: '"Plus Jakarta Sans", sans-serif',
-              fontWeight: 400,
-              fontStyle: 'normal',
-              color: 'rgba(251, 248, 241, 0.82)'
-            }}
-          >
-            Want to help the gallery open sooner? Your gift helps build it and keep it open to&nbsp;everyone.
-          </p>
-
-          {/* 5. TWO BUTTONS */}
-          <div className="grid grid-cols-1 w-fit mx-auto gap-[14px] sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-[18px] sm:w-full sm:max-w-none">
-            {/* Button 1 (main) */}
+          {/* 4. Secondary button (Light a lantern) + line under it */}
+          <div className="flex flex-col items-center">
             <a
-              href="[LANTERN PAGE URL]"
-              className="group relative inline-flex items-center justify-center min-w-[220px] sm:min-w-0 transition-transform duration-200 hover:-translate-y-[1px] active:translate-y-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4A62A] focus-visible:outline-offset-2"
-              style={{
-                position: 'relative',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                textAlign: 'center',
-                padding: '18px 38px',
-                border: 'none',
-                background: 'transparent',
-                textDecoration: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              <svg
-                viewBox="0 0 200 58"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full pointer-events-none"
-              >
-                <path
-                  d="M30 6 C80 2 130 3 172 7 C194 10 199 30 193 42 C187 53 168 54 140 53 C100 52 60 55 28 52 C8 50 2 38 4 27 C6 14 14 7 30 6 Z"
-                  fill="#FF5C8A"
-                  className="transition-all duration-200 group-hover:brightness-110"
-                />
-              </svg>
-              <span
-                style={{
-                  position: 'relative',
-                  zIndex: 10,
-                  whiteSpace: 'nowrap',
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  fontSize: '16px',
-                  fontWeight: 600,
-                  fontStyle: 'normal',
-                  color: '#2A1830'
-                }}
-              >
-                Share your dream
-              </span>
-            </a>
-
-            {/* Button 2 (secondary) */}
-            <a
-              href={FUNDRAISING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={LANTERN_SKY_URL}
               className="group relative inline-flex items-center justify-center min-w-[220px] sm:min-w-0 transition-transform duration-200 hover:-translate-y-[1px] active:translate-y-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4A62A] focus-visible:outline-offset-2"
               style={{
                 position: 'relative',
@@ -1219,6 +1152,80 @@ const CollectiveVisionSection = () => {
                   color: '#FBF8F1'
                 }}
               >
+                Light a lantern
+              </span>
+            </a>
+
+            <p
+              className="mt-3 text-[14px] leading-[1.5]"
+              style={{
+                fontFamily: '"Plus Jakarta Sans", sans-serif',
+                fontWeight: 400,
+                fontStyle: 'normal',
+                color: 'rgba(251, 248, 241, 0.72)'
+              }}
+            >
+              Free. A sentence is enough.
+            </p>
+          </div>
+
+          {/* 5. Line before main button */}
+          <p 
+            className="text-[18px] leading-[1.65] max-w-[560px] mx-auto mt-10 mb-7"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 400,
+              fontStyle: 'normal',
+              color: 'rgba(251, 248, 241, 0.82)'
+            }}
+          >
+            Want to help the gallery grow? Your gift helps build the rest and keep it open to everyone.
+          </p>
+
+          {/* 6. Main filled button (Help build the gallery) */}
+          <div className="flex justify-center">
+            <a
+              href={FUNDRAISING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group relative inline-flex items-center justify-center min-w-[220px] sm:min-w-0 transition-transform duration-200 hover:-translate-y-[1px] active:translate-y-0 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F4A62A] focus-visible:outline-offset-2"
+              style={{
+                position: 'relative',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                textAlign: 'center',
+                padding: '18px 38px',
+                border: 'none',
+                background: 'transparent',
+                textDecoration: 'none',
+                cursor: 'pointer'
+              }}
+            >
+              <svg
+                viewBox="0 0 200 58"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full pointer-events-none"
+              >
+                <path
+                  d="M30 6 C80 2 130 3 172 7 C194 10 199 30 193 42 C187 53 168 54 140 53 C100 52 60 55 28 52 C8 50 2 38 4 27 C6 14 14 7 30 6 Z"
+                  fill="#FF5C8A"
+                  className="transition-all duration-200 group-hover:brightness-110"
+                />
+              </svg>
+              <span
+                style={{
+                  position: 'relative',
+                  zIndex: 10,
+                  whiteSpace: 'nowrap',
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
+                  fontSize: '16px',
+                  fontWeight: 600,
+                  fontStyle: 'normal',
+                  color: '#2A1830'
+                }}
+              >
                 Help build the gallery
               </span>
             </a>
@@ -1239,14 +1246,14 @@ const GuideSection = () => {
   const guideItems = [
     {
       title: "WHO",
-      subtitle: "You are the \"Imagineers\"",
-      content: "This is a home for the dreamers, tinkerers, and do-ers who refuse to believe that the world’s problems are \"just the way it is.\"\n\nYou aren’t here as a consumer; you are here as a creator and a steward. Here you can join a global collective of people - from artists to engineers - who are all bringing their piece of the thriving world puzzle to the table.",
+      subtitle: "You Are the \"Imagineers\"",
+      content: "We're building a home for the dreamers, tinkerers and do-ers who refuse to believe that the world's problems are \"just the way it is.\"\n\nYou're invited as a creator and a steward, not just a consumer. We're building a place where people, from artists to engineers, can each bring their piece of the thriving world puzzle to the table.",
       color: "#FF5C8A",
     },
     {
       title: "WHAT",
       subtitle: "A Blueprint for Thriving",
-      content: "The Imagineerium is a living digital gallery of possibilities. It’s where we bridge the \"imagination gap\" by giving form to the future. You’ll find tangible visions - art, models, and ideas - that show exactly what a world in sustainable, just balance looks like, giving us all the language and examples we need to make that future real.",
+      content: "We're building a living digital gallery of possibilities. It's designed to help bridge the \"imagination gap\" through art, models and ideas that show what a sustainable, just and thriving world could look like.",
       color: "#F4A62A",
     },
     {
@@ -1258,19 +1265,19 @@ const GuideSection = () => {
     {
       title: "WHERE",
       subtitle: "A Digital Sanctuary",
-      content: "This is global, open-access hub—a \"sanctuary for the imagination\" reachable from anywhere. It is a centralized space designed to gather the disparate sparks of hope from across the planet and connect them, creating a massive, shared landscape of what is possible.",
+      content: "We're building a global, open-access hub, a \"sanctuary for the imagination\" that people can reach online. It's designed to gather sparks of hope from around the world and connect them in a shared landscape of what's possible.",
       color: "#F4A62A",
     },
     {
       title: "WHEN",
       subtitle: "Starting Right Now",
-      content: "Transformation doesn't wait. While the gallery is a living project, we are currently in a critical \"Founding\" phase. From Dec 7-11 2026, your participation is amplified by our Match Campaign—giving you a unique window to help build the very tools that will host these visions for years to come.",
+      content: "Transformation doesn't wait. The gallery is a living project, and we're in our founding phase. Your support now helps build a home where visions of a better world can be shared for years to come.",
       color: "#FF5C8A",
     },
     {
       title: "HOW",
-      subtitle: "Explore, Share, and Build",
-      content: "You use this space by following your curiosity.\n\nExplore the gallery to find inspiration that resonates;\nVote on the visions you want to see come to life; and\nShare your own thoughts or expressions to add to the map.\n\nIf you’re ready to lay the foundation, you can Donate during our campaign to help us build the digital infrastructure that makes this collaboration possible.",
+      subtitle: "Explore, Share and Build",
+      content: "Start by lighting a lantern on the Lantern Sky, open now. As we build the rest of the gallery, we plan for you to explore visions, vote on ideas and share your own. Your donation helps us build it.",
       color: "#F4A62A",
     }
   ];
@@ -1899,81 +1906,6 @@ const SupportBuildingSection = () => {
 };
 
 const HelpGiveDreamsAHomeSection = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [containerWidth, setContainerWidth] = useState(0);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(false);
-  const [isTabletOrDesktop, setIsTabletOrDesktop] = useState(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      const desktop = window.innerWidth >= 1024;
-      const tabletOrDesktop = window.innerWidth >= 640;
-      setIsDesktop(desktop);
-      setIsTabletOrDesktop(tabletOrDesktop);
-      if (containerRef.current) {
-        setContainerWidth(containerRef.current.offsetWidth);
-      } else {
-        setContainerWidth(Math.min(window.innerWidth - 48, 948));
-      }
-      setCurrentIndex(prev => {
-        const max = desktop ? 3 : 5;
-        return Math.min(prev, max);
-      });
-    };
-
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const maxIndex = isDesktop ? 3 : 5;
-
-  const dreams = [
-    {
-      quote: "“I dream of a world where every child has a safe place to learn.”",
-      blobColor: "#FF5C8A",
-      textColor: "#2A1830",
-      path: "M40 22 C90 6 170 10 214 26 C246 38 252 78 244 110 C238 140 250 168 222 182 C186 198 120 190 76 188 C36 186 12 168 10 132 C8 104 22 92 14 66 C8 40 20 28 40 22 Z",
-      stagger: "-translate-y-2 md:-translate-y-4"
-    },
-    {
-      quote: "“Clean water in every village.”",
-      blobColor: "#2A1830",
-      textColor: "#FBF8F1",
-      path: "M36 24 C86 8 168 14 216 28 C248 40 254 82 242 114 C236 142 248 172 220 184 C184 196 122 192 74 186 C34 184 12 166 10 130 C8 102 24 90 16 64 C10 38 22 28 36 24 Z",
-      stagger: "translate-y-2 md:translate-y-4"
-    },
-    {
-      quote: "“A world where no one feels alone.”",
-      blobColor: "#F4A62A",
-      textColor: "#2A1830",
-      path: "M44 20 C94 10 172 8 212 24 C244 38 250 74 246 106 C240 138 252 166 224 180 C188 194 118 188 78 190 C38 188 14 170 12 134 C10 106 20 94 12 68 C8 42 20 30 44 20 Z",
-      stagger: "-translate-y-1 md:-translate-y-3"
-    },
-    {
-      quote: "“I dream that every person has a safe place to call home.”",
-      blobColor: "#FF5C8A",
-      textColor: "#2A1830",
-      path: "M38 26 C88 12 166 12 218 24 C246 36 254 78 244 108 C238 138 248 168 222 184 C186 198 122 188 74 186 C34 184 10 168 10 130 C10 100 24 90 16 64 C10 38 20 26 38 26 Z",
-      stagger: "translate-y-3 md:translate-y-5"
-    },
-    {
-      quote: "“A world where no one has to go to bed hungry.”",
-      blobColor: "#2A1830",
-      textColor: "#FBF8F1",
-      path: "M42 18 C92 8 174 14 214 28 C244 40 250 76 246 112 C240 142 250 170 224 182 C188 194 120 192 76 188 C36 186 14 168 12 132 C10 104 22 92 14 66 C8 40 22 28 42 18 Z",
-      stagger: "-translate-y-2 md:-translate-y-4"
-    },
-    {
-      quote: "“I dream of a world filled with peace and happiness.”",
-      blobColor: "#F4A62A",
-      textColor: "#2A1830",
-      path: "M40 22 C90 6 170 10 214 26 C246 38 252 78 244 110 C238 140 250 168 222 182 C186 198 120 190 76 188 C36 186 12 168 10 132 C8 104 22 92 14 66 C8 40 20 28 40 22 Z",
-      stagger: "translate-y-2 md:translate-y-3"
-    }
-  ];
-
   const supportCards = [
     {
       title: "A place to share your dream",
@@ -1992,15 +1924,29 @@ const HelpGiveDreamsAHomeSection = () => {
     }
   ];
 
-  const cardWidth = isDesktop 
-    ? (containerWidth > 0 ? Math.min(300, (containerWidth - 48) / 3) : 300)
-    : isTabletOrDesktop
-      ? 300
-      : (containerWidth > 0 ? Math.min(containerWidth * 0.82, 340) : 300);
-
-  const stepDistance = isTabletOrDesktop
-    ? cardWidth + 24
-    : cardWidth + 16;
+  const roadmapSteps = [
+    {
+      label: "First part",
+      status: "lantern" as const,
+      text: "The Lantern Sky.",
+      linkText: "Open now"
+    },
+    {
+      label: "Now",
+      status: "now" as const,
+      text: "Raising funds to build the rest of the gallery."
+    },
+    {
+      label: "Next",
+      status: "later" as const,
+      text: "Opening more of the gallery."
+    },
+    {
+      label: "Later",
+      status: "later" as const,
+      text: "Growing the community."
+    }
+  ];
 
   return (
     <section id="dreams-home" className="relative overflow-hidden bg-[#FBF8F1] py-16 md:py-24" style={{ backgroundColor: '#FBF8F1' }}>
@@ -2032,12 +1978,12 @@ const HelpGiveDreamsAHomeSection = () => {
               color: '#2A1830'
             }}
           >
-            Help give these dreams a home.
+            Help give these dreams a home
           </h2>
 
-          {/* 3. Intro text */}
+          {/* Intro text */}
           <div 
-            className="space-y-4 max-w-[640px] text-[16px] leading-[1.65] mb-4 md:mb-6"
+            className="space-y-4 max-w-[640px] text-[16px] leading-[1.65] mb-10 md:mb-12"
             style={{
               fontFamily: '"Plus Jakarta Sans", sans-serif',
               fontWeight: 400,
@@ -2054,111 +2000,7 @@ const HelpGiveDreamsAHomeSection = () => {
           </div>
         </FadeIn>
 
-        {/* 4. DREAM CARDS (swipeable row) */}
-        <div ref={containerRef} className="relative w-full lg:max-w-[948px] mx-auto overflow-hidden py-6">
-          <motion.div
-            drag="x"
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={0.2}
-            onDragEnd={(_, info) => {
-              const swipeThreshold = 40;
-              if ((info.offset.x < -swipeThreshold || info.velocity.x < -250) && currentIndex < maxIndex) {
-                setCurrentIndex(prev => Math.min(prev + 1, maxIndex));
-              } else if ((info.offset.x > swipeThreshold || info.velocity.x > 250) && currentIndex > 0) {
-                setCurrentIndex(prev => Math.max(prev - 1, 0));
-              }
-            }}
-            animate={{
-              x: -currentIndex * stepDistance
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 260,
-              damping: 28
-            }}
-            className="flex items-center gap-4 sm:gap-6 cursor-grab active:cursor-grabbing select-none"
-            style={{ touchAction: 'pan-y' }}
-          >
-            {dreams.map((dream, idx) => (
-              <div
-                key={idx}
-                style={{
-                  width: `${cardWidth}px`,
-                  minWidth: `${cardWidth}px`
-                }}
-                className="shrink-0 py-1.5"
-              >
-                <div 
-                  className={`relative w-full aspect-[300/230] flex items-center justify-center p-6 sm:p-[36px] transition-transform duration-300 ${dream.stagger}`}
-                >
-                  <svg
-                    viewBox="0 0 260 200"
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                    className="absolute inset-0 w-full h-full pointer-events-none drop-shadow-sm"
-                  >
-                    <path
-                      d={dream.path}
-                      fill={dream.blobColor}
-                    />
-                  </svg>
-                  <p 
-                    className="relative z-10 text-center text-[18px] sm:text-[21px] font-medium leading-[1.35] select-none"
-                    style={{
-                      fontFamily: '"Newsreader", Georgia, serif',
-                      fontWeight: 500,
-                      fontStyle: 'normal',
-                      color: dream.textColor
-                    }}
-                  >
-                    {dream.quote}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* Carousel Navigation: Arrows & Dots */}
-        <div className="flex items-center justify-center gap-4 sm:gap-6 mt-2 md:mt-3 mb-8 md:mb-12">
-          <button
-            type="button"
-            onClick={() => setCurrentIndex(prev => Math.max(prev - 1, 0))}
-            disabled={currentIndex === 0}
-            aria-label="Previous dream"
-            className="w-10 h-10 rounded-full border border-[#2A1830] flex items-center justify-center text-[#2A1830] hover:bg-[#2A1830] hover:text-[#FBF8F1] transition-all disabled:opacity-20 disabled:hover:bg-transparent disabled:hover:text-[#2A1830] disabled:cursor-not-allowed cursor-pointer shrink-0"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          <div className="flex items-center gap-2">
-            {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrentIndex(idx)}
-                aria-label={`Go to dream slide ${idx + 1}`}
-                className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                  currentIndex === idx 
-                    ? 'w-6 bg-[#2A1830]' 
-                    : 'w-2 bg-[#2A1830]/30 hover:bg-[#2A1830]/60'
-                }`}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setCurrentIndex(prev => Math.min(prev + 1, maxIndex))}
-            disabled={currentIndex >= maxIndex}
-            aria-label="Next dream"
-            className="w-10 h-10 rounded-full border border-[#2A1830] flex items-center justify-center text-[#2A1830] hover:bg-[#2A1830] hover:text-[#FBF8F1] transition-all disabled:opacity-20 disabled:hover:bg-transparent disabled:hover:text-[#2A1830] disabled:cursor-not-allowed cursor-pointer shrink-0"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* 5. SUBHEADING with short thin gold line beside it */}
+        {/* SUBHEADING with short thin gold line beside it */}
         <FadeIn direction="up">
           <div className="flex items-center gap-4 mb-8 md:mb-10">
             <h3 
@@ -2180,8 +2022,8 @@ const HelpGiveDreamsAHomeSection = () => {
             />
           </div>
 
-          {/* 6. THREE SUPPORT CARDS */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 md:mb-20">
+          {/* THREE SUPPORT CARDS */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10 md:mb-12">
             {supportCards.map((card, idx) => {
               const Icon = card.icon;
               return (
@@ -2196,7 +2038,6 @@ const HelpGiveDreamsAHomeSection = () => {
                     boxShadow: '0 2px 10px rgba(42, 24, 48, 0.06)'
                   }}
                 >
-                  {/* Icon replacing gold accent line */}
                   <div className="mb-4">
                     <Icon className="w-6 h-6" style={{ color: '#F4A62A' }} strokeWidth={2} />
                   </div>
@@ -2230,7 +2071,166 @@ const HelpGiveDreamsAHomeSection = () => {
             })}
           </div>
 
-          {/* 7. CLOSING TEXT */}
+          {/* COMPACT 4-STEP ROADMAP */}
+          <div className="max-w-4xl mx-auto mb-10 md:mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-4">
+              {roadmapSteps.map((step, idx) => {
+                const isFirst = step.status === 'lantern';
+                const isNow = step.status === 'now';
+                const isLast = idx === roadmapSteps.length - 1;
+
+                return (
+                  <div
+                    key={step.label}
+                    className="flex md:flex-col items-stretch md:items-center md:text-center md:px-3"
+                  >
+                    {/* Node + Dotted Connectors */}
+                    <div className="relative flex flex-col md:flex-row items-center md:justify-center shrink-0 mr-3.5 md:mr-0 md:w-full md:mb-3">
+                      {/* Desktop left dotted connector */}
+                      {idx > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="hidden md:block absolute left-0 right-[calc(50%+22px)] top-1/2 -translate-y-1/2 border-t-2 border-dotted"
+                          style={{ borderColor: 'rgba(42, 24, 48, 0.24)' }}
+                        />
+                      )}
+
+                      {/* Step Node */}
+                      {isFirst ? (
+                        <div
+                          className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                          style={{
+                            backgroundColor: '#FBF8F1',
+                            border: '1.5px solid #F4A62A',
+                            boxShadow: '0 0 0 3px rgba(244, 166, 42, 0.14)'
+                          }}
+                        >
+                          {/* Small lit lantern icon */}
+                          <svg
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            aria-hidden="true"
+                            className="w-4 h-4"
+                          >
+                            <path d="M7.5 3.5h5" stroke="#2A1830" strokeWidth="1.4" strokeLinecap="round" />
+                            <path d="M10 2v1.5" stroke="#2A1830" strokeWidth="1.4" strokeLinecap="round" />
+                            <rect
+                              x="6"
+                              y="5"
+                              width="8"
+                              height="9.5"
+                              rx="3"
+                              fill="rgba(244, 166, 42, 0.3)"
+                              stroke="#2A1830"
+                              strokeWidth="1.3"
+                            />
+                            <path
+                              d="M10 7.6c.8 1 1.2 1.8 1.2 2.5a1.2 1.2 0 1 1-2.4 0c0-.7.4-1.5 1.2-2.5Z"
+                              fill="#F4A62A"
+                            />
+                            <path d="M7.5 16h5" stroke="#2A1830" strokeWidth="1.4" strokeLinecap="round" />
+                          </svg>
+                        </div>
+                      ) : isNow ? (
+                        <div
+                          className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                          style={{
+                            backgroundColor: '#FBF8F1',
+                            border: '2px solid #C22E5C',
+                            boxShadow: '0 0 0 4px rgba(194, 46, 92, 0.14)'
+                          }}
+                        >
+                          <span
+                            className="w-2.5 h-2.5 rounded-full"
+                            style={{ backgroundColor: '#C22E5C' }}
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                          style={{
+                            backgroundColor: '#FBF8F1',
+                            border: '1.5px solid rgba(42, 24, 48, 0.22)'
+                          }}
+                        >
+                          <span
+                            className="w-1.5 h-1.5 rounded-full"
+                            style={{ backgroundColor: 'rgba(42, 24, 48, 0.3)' }}
+                          />
+                        </div>
+                      )}
+
+                      {/* Desktop right dotted connector */}
+                      {!isLast && (
+                        <span
+                          aria-hidden="true"
+                          className="hidden md:block absolute left-[calc(50%+22px)] right-0 top-1/2 -translate-y-1/2 border-t-2 border-dotted"
+                          style={{ borderColor: 'rgba(42, 24, 48, 0.24)' }}
+                        />
+                      )}
+
+                      {/* Mobile vertical dotted connector */}
+                      {!isLast && (
+                        <span
+                          aria-hidden="true"
+                          className="md:hidden flex-1 w-0 border-l-2 border-dotted my-1 min-h-[12px]"
+                          style={{ borderColor: 'rgba(42, 24, 48, 0.24)' }}
+                        />
+                      )}
+                    </div>
+
+                    {/* Step Text */}
+                    <div className={`${!isLast ? 'pb-3.5 md:pb-0' : 'pb-0'} pt-0.5 md:pt-0`}>
+                      <span
+                        className="block text-[12px] uppercase tracking-[0.1em] mb-0.5"
+                        style={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontWeight: 700,
+                          color: isNow
+                            ? '#C22E5C'
+                            : isFirst
+                              ? '#2A1830'
+                              : 'rgba(42, 24, 48, 0.58)'
+                        }}
+                      >
+                        {step.label}
+                      </span>
+                      <p
+                        className="text-[14px] leading-[1.45]"
+                        style={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontWeight: 400,
+                          color: isFirst || isNow ? '#262624' : 'rgba(38, 38, 36, 0.68)'
+                        }}
+                      >
+                        {step.text}
+                        {step.linkText && (
+                          <>
+                            {' '}
+                            <a
+                              href="https://lantern-dedication-app-2.vercel.app/"
+                              className="underline underline-offset-2 decoration-1 hover:decoration-2 transition-colors font-semibold"
+                              style={{ color: '#C22E5C' }}
+                              onMouseEnter={(e) => {
+                                e.currentTarget.style.color = '#9E2047';
+                              }}
+                              onMouseLeave={(e) => {
+                                e.currentTarget.style.color = '#C22E5C';
+                              }}
+                            >
+                              {step.linkText}
+                            </a>
+                          </>
+                        )}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* CLOSING TEXT */}
           <div 
             className="max-w-[600px] mx-auto text-center space-y-2 mb-8 md:mb-10 text-[16px] leading-[1.6]"
             style={{
@@ -2241,7 +2241,7 @@ const HelpGiveDreamsAHomeSection = () => {
             }}
           >
             <p>
-              The gallery doesn't exist yet. Your gift helps build it and keep it open to everyone.
+              The Lantern Sky is the first part of our gallery. Your gift helps build the rest and keep it open to everyone.
             </p>
             <p>
               $5 counts. $25 counts. $100 counts.
@@ -2326,26 +2326,26 @@ const FAQSection = () => {
 
   const faqs = [
     {
+      question: "What's it for?",
+      answer: (
+        <p>
+          The Imagineerium helps bridge the imagination gap between the world we see and a better world we can picture clearly enough to build. We're creating a place to practice imagining a thriving world, with visual examples, shared language and community to support your creativity.
+        </p>
+      )
+    },
+    {
       question: "How do I use it?",
       answer: (
         <p>
-          It’s simple: Start by entering the Thriving World Gallery to explore visions that resonate with you. You can vote on ideas to show what matters, share your own simple thoughts or expressions of a better world to add to the collective map, and connect with others to help their ideas grow.
+          Start by lighting a lantern on the Lantern Sky, the first part of our gallery, open now. As we build the rest, we plan for you to explore visions, vote on ideas, share your own and connect with others.
         </p>
       )
     },
     {
-      question: "What’s it for?",
+      question: "Who is it for?",
       answer: (
         <p>
-          The Imagineerium is designed to bridge the &ldquo;imagination gap&rdquo; - the distance between seeing the world we have and visualizing the world we want well enough to actually BUILD it. It is a dedicated space where the &ldquo;art of imagineering a thriving world&rdquo; is practiced by many people like you, providing you with visual models, language, and social scaffolding to help support your natural creativity, and connecting you with others who you can be inspired by, support, and collaborate with.
-        </p>
-      )
-    },
-    {
-      question: "Who needs it?",
-      answer: (
-        <p>
-          This is for the people who are tired of just &ldquo;scrolling through the headlines&rdquo; and feeling a quiet despair. If you have ever felt that your hope for a better world has nowhere to grow, or if you’re a &ldquo;tinkerer, creative, or do-er&rdquo; working on a piece of the puzzle but feeling isolated, this space is built specifically to give your energy a home.
+          Anyone who hopes for a better world, including artists, engineers, parents, students and everyday visionaries. It's also for people working on a piece of the puzzle who don't want to do it alone.
         </p>
       )
     },
@@ -2353,32 +2353,15 @@ const FAQSection = () => {
       question: "Why should I care?",
       answer: (
         <p>
-          Your imagination is the most powerful &ldquo;infrastructure&rdquo; you possess for change. By participating, you move from being a victim of happenstance to becoming an architect of global solutions; you aren’t just looking at art - you are helping to create the blueprints for a world where you and the people you love can actually thrive in balance with the planet.
-        </p>
-      )
-    },
-    {
-      question: "What kind of people are here?",
-      answer: (
-        <p>
-          You will find a global collective of &ldquo;Imagineers&rdquo;—artists, engineers, architects, and everyday visionaries who refuse to accept &ldquo;the way it is&rdquo; as the only way. This is a community that sees your &ldquo;childish&rdquo; hope as a sophisticated tool for a better tomorrow, and offers a diverse, inclusive sanctuary for people from all walks of life to collaborate without the weight of entrenched systems holding them back.
+          You've seen the headlines and may have felt helpless. This is a place to do something with that feeling. Your imagination can be a powerful tool for change.
         </p>
       )
     },
     {
       question: "Where does my donation go?",
       answer: (
-        <div className="space-y-4">
-          <p>Every donation supports building the first version of the Thriving World Gallery — the platform, design, tools, and early community.</p>
-          <p>We’re in the foundation phase. Your support shapes what this becomes.</p>
-        </div>
-      )
-    },
-    {
-      question: "Do I need to be an artist or have credentials to contribute my vision to the gallery?",
-      answer: (
         <p>
-          Nope! Your credentials are your hopes and dreams and willingness to share them in whatever format works for you, subject to our Terms and Conditions.
+          Your donation helps build the first version of the Thriving World Gallery, including its platform, design, tools and early community. We're in our founding phase, and your support helps shape what it becomes. Fractured Atlas takes an 8% administrative fee. You can choose to cover it. If you don't, it comes out of your gift.
         </p>
       )
     },
@@ -2386,23 +2369,15 @@ const FAQSection = () => {
       question: "Is this project legitimate?",
       answer: (
         <p>
-          Yes. We are fiscally sponsored by Fractured Atlas, a registered 501(c)(3) nonprofit. Donations are secure and tax-deductible.
+          Yes. Luminaria Imagineerium is a fiscally sponsored project of Fractured Atlas, a registered 501(c)(3) nonprofit.
         </p>
       )
     },
     {
-      question: "Can I participate without donating?",
+      question: "Is it tax-deductible?",
       answer: (
         <p>
-          Yes. When the gallery launches, anyone can share a vision — for free. Donating now helps us build the space where that becomes possible. Want to thelp us build it by volunteering or donating skills? Email us at{' '}
-          <a
-            href="mailto:imagineerium@theluminaria.com"
-            className="underline transition-opacity hover:opacity-80"
-            style={{ color: '#C22E5C' }}
-          >
-            imagineerium@theluminaria.com
-          </a>
-          .
+          Donations are tax-deductible to the extent permitted by law.
         </p>
       )
     },
@@ -2410,20 +2385,40 @@ const FAQSection = () => {
       question: "How long until the gallery is finished?",
       answer: (
         <p>
-          Once we reach our financial goal, we will be able to launch the gallery within 2-3 months. All funds donated will go toward making that vision a reality.
+          We expect to launch the first version of the gallery within 2–3 months of reaching our funding goal.
+        </p>
+      )
+    },
+    {
+      question: "Do I need to be an artist or have credentials?",
+      answer: (
+        <p>
+          No. All you need are your hopes and dreams and a willingness to share them.
+        </p>
+      )
+    },
+    {
+      question: "Can I participate without donating?",
+      answer: (
+        <p>
+          Yes. You can light a lantern now for free. When more of the gallery opens, anyone will be able to share a vision for free. Want to volunteer or donate your skills? Email{' '}
+          <a
+            href="mailto:Imagineerium@theluminaria.com"
+            className="underline transition-opacity hover:opacity-80"
+            style={{ color: '#C22E5C' }}
+          >
+            Imagineerium@theluminaria.com
+          </a>
+          .
         </p>
       )
     }
   ];
 
-  const [isSectionOpen, setIsSectionOpen] = useState(false);
-
   return (
     <section 
       id="faq" 
-      className={`relative overflow-hidden bg-[#FBF8F1] px-6 transition-all duration-300 ${
-        isSectionOpen ? 'pt-8 md:pt-12 pb-12 md:pb-16' : 'py-5 md:py-6'
-      }`} 
+      className="relative overflow-hidden bg-[#FBF8F1] px-6 pt-8 md:pt-12 pb-12 md:pb-16" 
       style={{ backgroundColor: '#FBF8F1' }}
     >
       {/* Textured vellum background */}
@@ -2442,332 +2437,98 @@ const FAQSection = () => {
 
       <div className="max-w-[780px] mx-auto relative z-10">
         <FadeIn direction="up">
-          {/* Main Collapsible FAQ Section Trigger */}
-          <button
-            type="button"
-            onClick={() => setIsSectionOpen(!isSectionOpen)}
-            aria-expanded={isSectionOpen}
-            className="w-full flex items-center justify-between text-left group cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C22E5C] focus-visible:outline-offset-2 transition-colors py-1"
-          >
-            <div className="flex flex-col text-left">
-              {/* Section Heading */}
-              <h2 
-                className="text-[24px] md:text-[30px] font-medium leading-[1.15]"
-                style={{
-                  fontFamily: '"Newsreader", Georgia, serif',
-                  fontWeight: 500,
-                  fontStyle: 'normal',
-                  color: '#2A1830'
-                }}
-              >
-                FAQ
-              </h2>
-            </div>
-
-            {/* Section-level Arrowhead Chevron */}
-            <div className="flex items-center gap-3">
-              <span 
-                className="hidden sm:inline-block text-[13px] font-medium opacity-60 group-hover:opacity-100 transition-opacity"
-                style={{
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  color: '#2A1830'
-                }}
-              >
-                {isSectionOpen ? 'Hide questions' : 'View questions'}
-              </span>
-              <svg
-                viewBox="0 0 22 14"
-                fill="none"
-                aria-hidden="true"
-                className="w-[18px] h-[12px] shrink-0 transition-transform duration-300 ease-out"
-                style={{
-                  transform: isSectionOpen ? 'rotate(180deg)' : 'rotate(0deg)'
-                }}
-              >
-                <path
-                  d="M2 2 L11 11 L20 2"
-                  stroke="#2A1830"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-          </button>
-        </FadeIn>
-
-        {/* Collapsible Questions List */}
-        <AnimatePresence initial={false}>
-          {isSectionOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.45, ease: [0.23, 1, 0.32, 1] }}
-              className="overflow-hidden mt-6 md:mt-8"
-            >
-              <div className="border-t border-[#E7DFD0]">
-                {faqs.map((faq, idx) => {
-                  const isOpen = openIndex === idx;
-                  return (
-                    <div 
-                      key={idx} 
-                      className="border-b border-[#E7DFD0]"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => setOpenIndex(isOpen ? null : idx)}
-                        aria-expanded={isOpen}
-                        className="w-full py-5 md:py-6 flex items-center justify-between text-left gap-6 cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C22E5C] focus-visible:outline-offset-2 transition-colors group"
-                      >
-                        <span 
-                          className="text-[18px] md:text-[21px] font-medium leading-snug"
-                          style={{
-                            fontFamily: '"Newsreader", Georgia, serif',
-                            fontWeight: 500,
-                            fontStyle: 'normal',
-                            color: '#2A1830'
-                          }}
-                        >
-                          {faq.question}
-                        </span>
-
-                        <svg
-                          viewBox="0 0 22 14"
-                          fill="none"
-                          aria-hidden="true"
-                          className="w-[18px] md:w-[20px] h-[12px] md:h-[13px] shrink-0 transition-transform duration-300 ease-out"
-                          style={{
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)'
-                          }}
-                        >
-                          <path
-                            d="M2 2 L11 11 L20 2"
-                            stroke="#2A1830"
-                            strokeWidth={2}
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <div 
-                              className="pt-2 pb-6 text-left"
-                              style={{
-                                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                                fontSize: '16px',
-                                lineHeight: 1.65,
-                                color: '#262624',
-                                fontStyle: 'normal'
-                              }}
-                            >
-                              {faq.answer}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </section>
-  );
-};
-
-const Footer = () => {
-  return (
-    <footer id="contact" className="bg-[#2A1830] pt-16 pb-12 px-6 relative" style={{ backgroundColor: '#2A1830', color: '#FBF8F1' }}>
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
-          {/* Left Column: Logo, Description, Social Icons */}
-          <div className="max-w-md">
-            <div className="flex flex-col mb-6">
-              <span 
-                className="text-[30px] leading-none"
-                style={{
-                  fontFamily: '"Newsreader", Georgia, serif',
-                  fontWeight: 500,
-                  color: '#FBF8F1'
-                }}
-              >
-                Luminaria
-              </span>
-              <span 
-                className="text-[12px] font-semibold uppercase mt-1 tracking-[0.25em]"
-                style={{
-                  fontFamily: '"Plus Jakarta Sans", sans-serif',
-                  color: 'rgba(251, 248, 241, 0.6)'
-                }}
-              >
-                IMAGINEERIUM
-              </span>
-            </div>
-            
-            <p 
-              className="text-[17px] font-normal leading-[1.6] mb-8"
-              style={{
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                color: 'rgba(251, 248, 241, 0.85)'
-              }}
-            >
-              Luminaria Imagineerium is an arts and innovation project building a space for collective imagination and creative action.
-            </p>
-
-            {/* Social icons: Email, Facebook, and Instagram */}
-            <div className="flex items-center gap-3">
-              <a 
-                href="mailto:Imagineerium@theluminaria.com" 
-                aria-label="Send email to Imagineerium"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
-                style={{
-                  backgroundColor: 'rgba(251, 248, 241, 0.08)',
-                  color: '#FBF8F1'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#FF5C8A';
-                  e.currentTarget.style.color = '#2A1830';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(251, 248, 241, 0.08)';
-                  e.currentTarget.style.color = '#FBF8F1';
-                }}
-              >
-                <Mail className="w-[18px] h-[18px]" />
-              </a>
-              <a 
-                href="https://facebook.com" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="Facebook: The Luminaria"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
-                style={{
-                  backgroundColor: 'rgba(251, 248, 241, 0.08)',
-                  color: '#FBF8F1'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#FF5C8A';
-                  e.currentTarget.style.color = '#2A1830';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(251, 248, 241, 0.08)';
-                  e.currentTarget.style.color = '#FBF8F1';
-                }}
-              >
-                <Facebook className="w-[18px] h-[18px]" />
-              </a>
-              <a 
-                href="https://instagram.com" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                aria-label="Instagram: The Luminaria"
-                className="w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-200"
-                style={{
-                  backgroundColor: 'rgba(251, 248, 241, 0.08)',
-                  color: '#FBF8F1'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = '#FF5C8A';
-                  e.currentTarget.style.color = '#2A1830';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'rgba(251, 248, 241, 0.08)';
-                  e.currentTarget.style.color = '#FBF8F1';
-                }}
-              >
-                <Instagram className="w-[18px] h-[18px]" />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Column: Contact */}
-          <div className="w-full md:w-auto md:min-w-[280px]">
-            <h4 
-              className="text-[13px] font-bold uppercase tracking-[0.14em] mb-4"
-              style={{
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                color: '#F4A62A'
-              }}
-            >
-              CONTACT
-            </h4>
-            <div 
-              className="space-y-4 text-[15px]"
-              style={{
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                color: 'rgba(251, 248, 241, 0.85)'
-              }}
-            >
-              <p>
-                Questions? Contact us at{" "}
-                <a 
-                  href="mailto:Imagineerium@theluminaria.com" 
-                  className="transition-colors hover:text-[#FF5C8A]"
-                  style={{ color: 'rgba(251, 248, 241, 0.85)' }}
-                >
-                  Imagineerium@theluminaria.com
-                </a>
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Divider line above legal text: 1px, Vellum at 15% opacity */}
-        <div className="pt-8 border-t border-[#FBF8F1]/15 space-y-5">
-          <div className="max-w-4xl space-y-3">
-            <p 
-              className="text-[13px] font-normal leading-[1.6]"
-              style={{
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                color: 'rgba(251, 248, 241, 0.6)'
-              }}
-            >
-              Luminaria Imagineerium is a sponsored project of Fractured Atlas, a non-profit arts service organization. Contributions for the charitable purposes of Luminaria Imagineerium must be made payable to “Fractured Atlas” only and are tax-deductible to the extent permitted by law.
-            </p>
-            <p 
-              className="text-[13px] font-normal leading-[1.6]"
-              style={{
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                color: 'rgba(251, 248, 241, 0.6)'
-              }}
-            >
-              You can view the{" "}
-              <a 
-                href="https://identity.fracturedatlas.org/privacy" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="underline transition-colors hover:text-[#FF5C8A]"
-                style={{ color: 'rgba(251, 248, 241, 0.8)' }}
-              >
-                Fractured Atlas Privacy Policy
-              </a>{" "}
-              to learn how your donor data is protected.
-            </p>
-          </div>
-          <p 
-            className="text-[12px] font-semibold uppercase tracking-[0.1em] pt-2"
+          {/* Section Heading */}
+          <h2 
+            className="text-[24px] md:text-[30px] font-medium leading-[1.15]"
             style={{
-              fontFamily: '"Plus Jakarta Sans", sans-serif',
-              color: 'rgba(244, 166, 42, 0.8)'
+              fontFamily: '"Newsreader", Georgia, serif',
+              fontWeight: 500,
+              fontStyle: 'normal',
+              color: '#2A1830'
             }}
           >
-            &copy; 2026 Luminaria Imagineerium. Built with wonder.
-          </p>
+            FAQ
+          </h2>
+        </FadeIn>
+
+        {/* Questions List */}
+        <div className="mt-6 md:mt-8">
+          <div className="border-t border-[#E7DFD0]">
+            {faqs.map((faq, idx) => {
+              const isOpen = openIndex === idx;
+              return (
+                <div 
+                  key={idx} 
+                  className="border-b border-[#E7DFD0]"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full py-5 md:py-6 flex items-center justify-between text-left gap-6 cursor-pointer focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C22E5C] focus-visible:outline-offset-2 transition-colors group"
+                  >
+                    <span 
+                      className="text-[18px] md:text-[21px] font-medium leading-snug"
+                      style={{
+                        fontFamily: '"Newsreader", Georgia, serif',
+                        fontWeight: 500,
+                        fontStyle: 'normal',
+                        color: '#2A1830'
+                      }}
+                    >
+                      {faq.question}
+                    </span>
+
+                    <svg
+                      viewBox="0 0 22 14"
+                      fill="none"
+                      aria-hidden="true"
+                      className="w-[18px] md:w-[20px] h-[12px] md:h-[13px] shrink-0 transition-transform duration-300 ease-out"
+                      style={{
+                        transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)'
+                      }}
+                    >
+                      <path
+                        d="M2 2 L11 11 L20 2"
+                        stroke="#2A1830"
+                        strokeWidth={2}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.35, ease: [0.23, 1, 0.32, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div 
+                          className="pt-2 pb-6 text-left"
+                          style={{
+                            fontFamily: '"Plus Jakarta Sans", sans-serif',
+                            fontSize: '16px',
+                            lineHeight: 1.65,
+                            color: '#262624',
+                            fontStyle: 'normal'
+                          }}
+                        >
+                          {faq.answer}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
   );
 };
 
