@@ -233,9 +233,10 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks: Array<{ name: string; id: string; href?: string }> = [
     { name: 'Home', id: 'hero' },
     { name: 'Vision', id: 'vision' },
+    { name: 'Lantern Sky', id: 'lantern-sky', href: 'https://lantern-dedication-app-2.vercel.app/' },
     { name: 'Donate', id: 'donate' },
     { name: 'Contact', id: 'contact' },
   ];
@@ -310,41 +311,67 @@ const Navbar = () => {
 
         {/* Nav Links */}
         <div className="hidden md:flex items-center gap-7 lg:gap-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              onClick={() => scrollToSection(link.id)}
-              onMouseEnter={() => setHoveredNav(link.id)}
-              onMouseLeave={() => setHoveredNav(null)}
-              className="relative transition-all duration-300 py-1"
-              style={{
-                fontFamily: '"Plus Jakarta Sans", sans-serif',
-                fontSize: '12px',
-                fontWeight: 600,
-                letterSpacing: '0.1em',
-                textTransform: 'uppercase',
-                color: activeSection === link.id || hoveredNav === link.id ? '#FBF8F1' : 'rgba(251, 248, 241, 0.8)',
-                background: 'transparent',
-                border: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              {link.name}
-              {activeSection === link.id ? (
-                <motion.div 
-                  layoutId="activeNav"
-                  className="absolute -bottom-1 left-0 right-0 h-[2px]"
-                  style={{ backgroundColor: '#F4A62A' }}
-                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                />
-              ) : hoveredNav === link.id ? (
-                <div 
-                  className="absolute -bottom-1 left-0 right-0 h-[2px]" 
-                  style={{ backgroundColor: '#FF5C8A' }} 
-                />
-              ) : null}
-            </button>
-          ))}
+          {navLinks.map((link) =>
+            link.href ? (
+              <a
+                key={link.id}
+                href={link.href}
+                onMouseEnter={() => setHoveredNav(link.id)}
+                onMouseLeave={() => setHoveredNav(null)}
+                className="relative transition-all duration-300 py-1 no-underline"
+                style={{
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: hoveredNav === link.id ? '#FBF8F1' : 'rgba(251, 248, 241, 0.8)',
+                }}
+              >
+                {link.name}
+                {hoveredNav === link.id ? (
+                  <div
+                    className="absolute -bottom-1 left-0 right-0 h-[2px]"
+                    style={{ backgroundColor: '#FF5C8A' }}
+                  />
+                ) : null}
+              </a>
+            ) : (
+              <button
+                key={link.id}
+                onClick={() => scrollToSection(link.id)}
+                onMouseEnter={() => setHoveredNav(link.id)}
+                onMouseLeave={() => setHoveredNav(null)}
+                className="relative transition-all duration-300 py-1"
+                style={{
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  color: activeSection === link.id || hoveredNav === link.id ? '#FBF8F1' : 'rgba(251, 248, 241, 0.8)',
+                  background: 'transparent',
+                  border: 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                {link.name}
+                {activeSection === link.id ? (
+                  <motion.div 
+                    layoutId="activeNav"
+                    className="absolute -bottom-1 left-0 right-0 h-[2px]"
+                    style={{ backgroundColor: '#F4A62A' }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                  />
+                ) : hoveredNav === link.id ? (
+                  <div 
+                    className="absolute -bottom-1 left-0 right-0 h-[2px]" 
+                    style={{ backgroundColor: '#FF5C8A' }} 
+                  />
+                ) : null}
+              </button>
+            )
+          )}
         </div>
 
         {/* Mobile Nav Button */}
@@ -393,33 +420,54 @@ const Navbar = () => {
                   className="border border-[#4A3552] rounded-2xl p-2 shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col gap-1"
                   style={{ backgroundColor: '#2A1830' }}
                 >
-                  {navLinks.map((link, idx) => (
-                    <motion.button
-                      key={link.id}
-                      initial={{ opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.05 }}
-                      onClick={() => scrollToSection(link.id)}
-                      className={`w-full px-5 py-4 text-left rounded-xl flex items-center justify-between hover:bg-white/5 transition-all duration-300 ${
-                        activeSection === link.id ? 'text-[#FBF8F1]' : 'text-[#FBF8F1]/80 hover:text-[#FBF8F1]'
-                      }`}
-                      style={{
-                        fontFamily: '"Plus Jakarta Sans", sans-serif',
-                        fontSize: '13px',
-                        fontWeight: 600,
-                        letterSpacing: '0.12em',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      {link.name}
-                      {activeSection === link.id && (
-                        <div 
-                          className="w-2 h-2 rounded-full shadow-[0_0_8px_rgba(244,166,42,1)]" 
-                          style={{ backgroundColor: '#F4A62A' }}
-                        />
-                      )}
-                    </motion.button>
-                  ))}
+                  {navLinks.map((link, idx) =>
+                    link.href ? (
+                      <motion.a
+                        key={link.id}
+                        href={link.href}
+                        initial={{ opacity: 0, x: 10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 }}
+                        onClick={() => setIsMenuOpen(false)}
+                        className="w-full px-5 py-4 text-left rounded-xl flex items-center justify-between hover:bg-white/5 transition-all duration-300 text-[#FBF8F1]/80 hover:text-[#FBF8F1] no-underline"
+                        style={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          letterSpacing: '0.12em',
+                          textTransform: 'uppercase'
+                        }}
+                      >
+                        {link.name}
+                      </motion.a>
+                    ) : (
+                      <motion.button
+                        key={link.id}
+                        initial={{ opacity: 0, x: 10 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 }}
+                        onClick={() => scrollToSection(link.id)}
+                        className={`w-full px-5 py-4 text-left rounded-xl flex items-center justify-between hover:bg-white/5 transition-all duration-300 ${
+                          activeSection === link.id ? 'text-[#FBF8F1]' : 'text-[#FBF8F1]/80 hover:text-[#FBF8F1]'
+                        }`}
+                        style={{
+                          fontFamily: '"Plus Jakarta Sans", sans-serif',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          letterSpacing: '0.12em',
+                          textTransform: 'uppercase'
+                        }}
+                      >
+                        {link.name}
+                        {activeSection === link.id && (
+                          <div 
+                            className="w-2 h-2 rounded-full shadow-[0_0_8px_rgba(244,166,42,1)]" 
+                            style={{ backgroundColor: '#F4A62A' }}
+                          />
+                        )}
+                      </motion.button>
+                    )
+                  )}
                 </div>
               </motion.div>
             </>
@@ -2397,6 +2445,213 @@ const HelpGiveDreamsAHomeSection = () => {
   );
 };
 
+const SparkWeekSection = () => {
+  const [showReminderOptions, setShowReminderOptions] = useState(false);
+
+  const googleCalendarUrl =
+    'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent('Luminaria Imagineerium — Spark Week ($1,000 Draw)') +
+    '&dates=20261207T140000Z/20261207T143000Z' +
+    '&details=' +
+    encodeURIComponent(
+      `During Spark Week (Dec 7–11), every individual one-time gift gives Luminaria Imagineerium an entry to win an extra $1,000 from Fractured Atlas. Give here: ${FUNDRAISING_URL}`
+    ) +
+    '&location=' + encodeURIComponent(FUNDRAISING_URL);
+
+  const handleDownloadIcs = () => {
+    const icsContent = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Luminaria Imagineerium//Spark Week Reminder//EN',
+      'BEGIN:VEVENT',
+      'UID:spark-week-2026@theluminaria.com',
+      'DTSTAMP:20261101T120000Z',
+      'DTSTART:20261207T140000Z',
+      'DTEND:20261207T143000Z',
+      'SUMMARY:Luminaria Imagineerium — Spark Week ($1,000 Draw)',
+      `DESCRIPTION:During Spark Week (Dec 7-11), every individual one-time gift gives Luminaria Imagineerium an entry to win an extra $1,000 from Fractured Atlas. Donate at ${FUNDRAISING_URL}`,
+      `URL:${FUNDRAISING_URL}`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+
+    const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'luminaria-spark-week-dec-7.ics';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <section
+      id="spark-week"
+      className="relative py-16 md:py-24 px-6 bg-[#FBF8F1] border-t border-[#2A1830]/10"
+      style={{ backgroundColor: '#FBF8F1' }}
+    >
+      <div className="max-w-3xl mx-auto text-center">
+        <FadeIn direction="up">
+          <span
+            className="block text-[12px] md:text-[13px] font-bold uppercase tracking-[0.14em] mb-4"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              color: '#C22E5C'
+            }}
+          >
+            SPARK WEEK
+          </span>
+
+          <h2
+            className="max-w-[660px] mx-auto text-[32px] md:text-[44px] mb-7"
+            style={{
+              fontFamily: '"Newsreader", Georgia, serif',
+              fontWeight: 500,
+              fontStyle: 'normal',
+              lineHeight: 1.15,
+              letterSpacing: '-0.01em',
+              color: '#2A1830'
+            }}
+          >
+            December 7–11: Your donation could help us win an extra $1,000.
+          </h2>
+
+          <p
+            className="max-w-[520px] mx-auto text-[17px] md:text-[18px] leading-[1.6] mb-6"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 400,
+              fontStyle: 'normal',
+              color: '#262624'
+            }}
+          >
+            Your donation helps build the gallery where dreams of a thriving world are shared.
+          </p>
+
+          <p
+            className="max-w-[540px] mx-auto text-[15px] md:text-[16px] leading-[1.65] mb-5"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 400,
+              fontStyle: 'normal',
+              color: '#262624'
+            }}
+          >
+            During Spark Week, Fractured Atlas, our fiscal sponsor, is giving an extra $1,000 to 20 projects, chosen at random. Every individual, one-time donation, of any amount, gives Luminaria Imagineerium one entry in the draw. Even $5 counts.
+          </p>
+
+          <p
+            className="max-w-[440px] mx-auto text-[15px] md:text-[16px] leading-[1.65] mb-9"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 400,
+              fontStyle: 'normal',
+              color: '#262624'
+            }}
+          >
+            Gifts made before December 7 help build the gallery but don&apos;t enter the draw.
+          </p>
+
+          <div className="flex justify-center mb-4">
+            <RiverPebbleButton
+              href={FUNDRAISING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="main"
+              bgTheme="dark"
+              className="drop-shadow-[0_6px_24px_rgba(255,92,138,0.35)]"
+            >
+              Help build the gallery
+            </RiverPebbleButton>
+          </div>
+
+          <p
+            className="max-w-[420px] mx-auto text-[13px] leading-[1.5] mb-8"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 400,
+              fontStyle: 'normal',
+              color: '#262624',
+              opacity: 0.7
+            }}
+          >
+            Donations are made through Fractured Atlas and are tax-deductible to the extent permitted by law.
+          </p>
+
+          <div className="mb-8">
+            <p
+              className="text-[15px] leading-[1.6]"
+              style={{
+                fontFamily: '"Plus Jakarta Sans", sans-serif',
+                fontWeight: 400,
+                fontStyle: 'normal',
+                color: '#262624'
+              }}
+            >
+              Want to give during Spark Week?{' '}
+              <button
+                type="button"
+                onClick={() => setShowReminderOptions((prev) => !prev)}
+                aria-expanded={showReminderOptions}
+                className="underline underline-offset-4 decoration-1 hover:decoration-2 transition-colors cursor-pointer bg-transparent border-0 p-0 inline font-normal"
+                style={{
+                  fontFamily: '"Plus Jakarta Sans", sans-serif',
+                  color: '#C22E5C'
+                }}
+              >
+                Remind me on December 7.
+              </button>
+            </p>
+
+            {showReminderOptions && (
+              <div className="mt-4 inline-flex flex-wrap items-center justify-center gap-3 px-4 py-3 rounded-xl border border-[#2A1830]/15 bg-white/70">
+                <a
+                  href={googleCalendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[14px] font-medium underline underline-offset-4 transition-colors px-2 py-1"
+                  style={{
+                    fontFamily: '"Plus Jakarta Sans", sans-serif',
+                    color: '#2A1830'
+                  }}
+                >
+                  Add to Google Calendar
+                </a>
+                <span aria-hidden="true" className="text-[#2A1830]/30">·</span>
+                <button
+                  type="button"
+                  onClick={handleDownloadIcs}
+                  className="text-[14px] font-medium underline underline-offset-4 transition-colors cursor-pointer bg-transparent border-0 px-2 py-1"
+                  style={{
+                    fontFamily: '"Plus Jakarta Sans", sans-serif',
+                    color: '#C22E5C'
+                  }}
+                >
+                  Download calendar reminder (.ics)
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p
+            className="max-w-[440px] mx-auto text-[15px] md:text-[16px] leading-[1.6]"
+            style={{
+              fontFamily: '"Plus Jakarta Sans", sans-serif',
+              fontWeight: 400,
+              fontStyle: 'normal',
+              color: '#262624'
+            }}
+          >
+            Can&apos;t give right now? Share this with one person who cares. That helps, too.
+          </p>
+        </FadeIn>
+      </div>
+    </section>
+  );
+};
+
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -2620,8 +2875,9 @@ export default function App() {
         {/* 3 */} <ProblemSection />
         {/* 4 */} <GallerySection />
         {/* 5 */} <HelpGiveDreamsAHomeSection />
-        {/* 6 */} <CollectiveVisionSection />
-        {/* 7 */} <FAQSection />
+        {/* 6 */} <SparkWeekSection />
+        {/* 7 */} <CollectiveVisionSection />
+        {/* 8 */} <FAQSection />
       </main>
       <Footer />
     </div>

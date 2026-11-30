@@ -40,7 +40,7 @@ export const Footer = () => {
               className="text-[17px] font-normal leading-[1.6] mb-8 text-[#FBF8F1]/85"
               style={BODY_FONT}
             >
-              Luminaria Imagineerium is an arts and innovation project building a space for collective imagination and creative action.
+              Luminaria Imagineerium is an arts and innovation project building an online gallery for dreams of a thriving world, a space for collective imagination and creative action.
             </p>
 
             <div className="flex items-center gap-3">
