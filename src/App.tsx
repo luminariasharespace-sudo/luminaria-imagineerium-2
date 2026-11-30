@@ -23,6 +23,31 @@ import Footer from './components/Footer';
 const FUNDRAISING_URL = "https://fundraising.fracturedatlas.org/the-luminaria-imagineerium/general_support";
 const LANTERN_SKY_URL = "/lantern-sky";
 
+// Announcement banner schedule (America/New_York) & copy
+const BANNER_DATE_OVERRIDE = ""; // Set to e.g. "2026-12-08" to test a specific date
+const BANNER_START_DATE = "2026-12-07";
+const BANNER_END_DATE = "2026-12-11";
+const BANNER_BEFORE_TEXT = "Dec 7–11: Our chance at $1,000.";
+const BANNER_BEFORE_LINK_TEXT = "See how →";
+const BANNER_DURING_TEXT = "Give by Dec 11 for our chance at $1,000 →";
+
+const getTodayInNewYork = (): string => {
+  const override = BANNER_DATE_OVERRIDE.trim();
+  if (override) return override;
+
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+
+  const year = parts.find((p) => p.type === 'year')?.value;
+  const month = parts.find((p) => p.type === 'month')?.value;
+  const day = parts.find((p) => p.type === 'day')?.value;
+  return `${year}-${month}-${day}`;
+};
+
 // --- Custom Animation Wrapper ---
 
 const FadeIn = ({ children, delay = 0, direction = 'up', distance = 20, duration = 0.8, className = "" }: { 
@@ -70,7 +95,13 @@ const FadeIn = ({ children, delay = 0, direction = 'up', distance = 20, duration
 const TopBanner = () => {
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const today = getTodayInNewYork();
+  const isBeforeCampaign = today < BANNER_START_DATE;
+  const isDuringCampaign = today >= BANNER_START_DATE && today <= BANNER_END_DATE;
+  const isVisible = isBeforeCampaign || isDuringCampaign;
+
   useEffect(() => {
+    if (!isVisible) return;
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 0);
     };
@@ -78,12 +109,37 @@ const TopBanner = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isVisible]);
+
+  if (!isVisible) {
+    return null;
+  }
+
+  const handleSparkWeekClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const target =
+      document.getElementById('spark-week') ||
+      document.getElementById('dreams-home') ||
+      document.getElementById('donate');
+
+    if (target) {
+      const banner = document.getElementById('top-banner');
+      const offset = banner ? banner.getBoundingClientRect().height : 0;
+      const elementPosition = target.getBoundingClientRect().top;
+      const offsetPosition = Math.max(0, elementPosition + window.pageYOffset - offset);
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      });
+    }
+  };
 
   return (
     <div 
       id="top-banner"
-      className="w-full py-[8px] sm:py-[10px] px-3 sm:px-4 text-center sticky top-0 z-[1100] border-b border-[#E7DFD0] transition-shadow duration-200"
+      className="w-full px-3 sm:px-4 text-center sticky top-0 z-[1100] border-b border-[#E7DFD0] transition-shadow duration-200"
       style={{
         backgroundColor: '#FBF8F1',
         color: '#2A1830',
@@ -91,22 +147,43 @@ const TopBanner = () => {
       }}
     >
       <div 
-        className="max-w-7xl mx-auto flex items-center justify-center text-center flex-wrap leading-[1.35] sm:leading-normal"
+        className="max-w-7xl mx-auto min-h-[44px] flex items-center justify-center text-center flex-wrap gap-x-1.5 leading-[1.35] sm:leading-normal text-[13px] sm:text-[14px]"
         style={{
           fontFamily: '"Plus Jakarta Sans", sans-serif',
           fontStyle: 'normal',
           color: '#2A1830'
         }}
       >
-        <span className="text-[13px] sm:text-[14px]">
-          <span style={{ fontWeight: 600, color: '#2A1830' }}>
-            Dec 7–11 · Help us unlock $1,000 →{' '}
-          </span>
+        {isBeforeCampaign ? (
+          <>
+            <span style={{ fontWeight: 600, color: '#2A1830' }}>
+              {BANNER_BEFORE_TEXT}
+            </span>
+            <a 
+              href="#spark-week"
+              onClick={handleSparkWeekClick}
+              className="underline underline-offset-2 decoration-1 hover:decoration-2 transition-colors inline-flex items-center justify-center min-h-[44px] py-1"
+              style={{ 
+                fontWeight: 700,
+                color: '#C22E5C',
+                fontStyle: 'normal'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.color = '#A02047';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.color = '#C22E5C';
+              }}
+            >
+              {BANNER_BEFORE_LINK_TEXT}
+            </a>
+          </>
+        ) : (
           <a 
             href={FUNDRAISING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 decoration-1 hover:decoration-2 transition-colors inline-block"
+            className="underline underline-offset-2 decoration-1 hover:decoration-2 transition-colors inline-flex items-center justify-center min-h-[44px] py-1"
             style={{ 
               fontWeight: 700,
               color: '#C22E5C',
@@ -119,9 +196,9 @@ const TopBanner = () => {
               e.currentTarget.style.color = '#C22E5C';
             }}
           >
-            Donate to bring the gallery to life
+            {BANNER_DURING_TEXT}
           </a>
-        </span>
+        )}
       </div>
     </div>
   );
@@ -137,7 +214,7 @@ const Navbar = () => {
     const handleScroll = () => {
       const sections = ['hero', 'vision', 'donate', 'contact'];
       const banner = document.getElementById('top-banner');
-      const bannerHeight = banner ? banner.getBoundingClientRect().height : 42;
+      const bannerHeight = banner ? banner.getBoundingClientRect().height : 0;
       const scrollPosition = window.scrollY + bannerHeight + 40;
 
       for (const section of sections) {
@@ -167,7 +244,7 @@ const Navbar = () => {
     const element = document.getElementById(id);
     if (element) {
       const banner = document.getElementById('top-banner');
-      const offset = banner ? banner.getBoundingClientRect().height : 42;
+      const offset = banner ? banner.getBoundingClientRect().height : 0;
       const elementPosition = element.getBoundingClientRect().top;
       const offsetPosition = Math.max(0, elementPosition + window.pageYOffset - offset);
 
