@@ -27,7 +27,7 @@ const LANTERN_SKY_URL = "/lantern-sky";
 const BANNER_DATE_OVERRIDE = ""; // Set to e.g. "2026-12-08" to test a specific date
 const BANNER_START_DATE = "2026-12-07";
 const BANNER_END_DATE = "2026-12-11";
-const BANNER_BEFORE_TEXT = "Dec 7–11: Our chance at $1,000.";
+const BANNER_BEFORE_TEXT = "Dec 7–11: Your gift can give us a chance at $1,000.";
 const BANNER_BEFORE_LINK_TEXT = "See how →";
 const BANNER_DURING_TEXT = "Give by Dec 11 for our chance at $1,000 →";
 
@@ -147,7 +147,7 @@ const TopBanner = () => {
       }}
     >
       <div 
-        className="max-w-7xl mx-auto min-h-[44px] flex items-center justify-center text-center flex-wrap gap-x-1.5 leading-[1.35] sm:leading-normal text-[13px] sm:text-[14px]"
+        className="max-w-7xl mx-auto min-h-[44px] py-1.5 sm:py-0 flex items-center justify-center text-center flex-wrap gap-x-1.5 leading-[1.35] sm:leading-normal text-[13px] sm:text-[14px]"
         style={{
           fontFamily: '"Plus Jakarta Sans", sans-serif',
           fontStyle: 'normal',
